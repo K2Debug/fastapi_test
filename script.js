@@ -13,8 +13,13 @@ document.getElementById('generate-btn').addEventListener('click', () => {
     window.ui.setLoading(true);
 
     // 3. Build the dynamic URL pointing to your local FastAPI server
-    const url = `http://127.0.0.1:8000/api/generate?length=${length}&use_digits=${includeDigits}&use_specials=${includeSpecials}`;
+    // Automatically swaps between local testing and your live Render server
+    const base_url = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+        ? "http://127.0.0.1:8000"
+        : "https://fastapi-test-5nyx.onrender.com";
 
+// Build the request using your live endpoint path
+const url = `${base_url}/api/generate?length=${length}&use_digits=${includeDigits}&use_specials=${includeSpecials}`;
     // 4. Send the request to Python
     fetch(url)
         .then(response => response.json())
